@@ -1,0 +1,54 @@
+account={
+    "name":"aishwarya",
+    "balance":50000,
+    "pin":"1234",
+    "type":"savings account"
+}
+MAX_PIN_ATTEMPTS=2
+def read_amount():
+        raw=input("enter your amount:")
+        try:
+                return int(raw)
+        except ValueError:
+                print("invalid amount")
+                return None
+print("==MINI ATM==")
+authenticated=False
+for attempt in range(MAX_PIN_ATTEMPTS):
+    pin=input("enter your pin:")
+    if pin==account["pin"]:
+        authenticated=True
+        break
+    else:
+        print(f"invalid pin. {MAX_PIN_ATTEMPTS - attempt - 1} attempts left")
+
+if authenticated:
+    print(f"welcome {account['name']}")
+    while True:
+        print("1. check balance")
+        print("2. withdraw")
+        print("3. deposit")
+        print("4. exit")
+        choice=input("enter your choice:")
+        if choice=="1":
+            print(f"your balance is: {account['balance']}")
+        elif choice=="2":
+            amount=read_amount()
+            if amount is not None:
+                if amount>account["balance"]:
+                    print("insufficient funds")
+                else:
+                    account["balance"]-=amount
+                    print(f"withdrawal successful. new balance: {account['balance']}")
+        elif choice=="3":
+            amount=read_amount()
+            if amount is not None:
+                account["balance"]+=amount
+                print(f"deposit successful. new balance: {account['balance']}")
+        elif choice=="4":
+            print("thank you for using the ATM")
+            break
+        else:
+            print("invalid choice")
+else:
+    print("Access denied.")          
